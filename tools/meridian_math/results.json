@@ -1,0 +1,1339 @@
+{
+ "runs": 1500,
+ "seed": 7,
+ "chance_step": 0.2,
+ "acupoints": [
+  {
+   "point": "du1",
+   "meridian": "du",
+   "depth": 1,
+   "p0": 0.6,
+   "expected": 1.48,
+   "max": 3
+  },
+  {
+   "point": "du2",
+   "meridian": "du",
+   "depth": 2,
+   "p0": 0.57,
+   "expected": 1.531867,
+   "max": 4
+  },
+  {
+   "point": "du3",
+   "meridian": "du",
+   "depth": 3,
+   "p0": 0.54,
+   "expected": 1.586776,
+   "max": 4
+  },
+  {
+   "point": "du4",
+   "meridian": "du",
+   "depth": 4,
+   "p0": 0.51,
+   "expected": 1.644889,
+   "max": 4
+  },
+  {
+   "point": "du5",
+   "meridian": "du",
+   "depth": 5,
+   "p0": 0.47,
+   "expected": 1.727637,
+   "max": 4
+  },
+  {
+   "point": "du6",
+   "meridian": "du",
+   "depth": 6,
+   "p0": 0.44,
+   "expected": 1.7938560000000001,
+   "max": 4
+  },
+  {
+   "point": "du7",
+   "meridian": "du",
+   "depth": 7,
+   "p0": 0.41,
+   "expected": 1.8638190000000003,
+   "max": 4
+  },
+  {
+   "point": "du8",
+   "meridian": "du",
+   "depth": 8,
+   "p0": 0.38,
+   "expected": 1.93883376,
+   "max": 5
+  },
+  {
+   "point": "du9",
+   "meridian": "du",
+   "depth": 9,
+   "p0": 0.35,
+   "expected": 2.01928125,
+   "max": 5
+  },
+  {
+   "point": "ren1",
+   "meridian": "ren",
+   "depth": 1,
+   "p0": 0.6,
+   "expected": 1.48,
+   "max": 3
+  },
+  {
+   "point": "ren2",
+   "meridian": "ren",
+   "depth": 2,
+   "p0": 0.57,
+   "expected": 1.531867,
+   "max": 4
+  },
+  {
+   "point": "ren3",
+   "meridian": "ren",
+   "depth": 3,
+   "p0": 0.54,
+   "expected": 1.586776,
+   "max": 4
+  },
+  {
+   "point": "ren4",
+   "meridian": "ren",
+   "depth": 4,
+   "p0": 0.51,
+   "expected": 1.644889,
+   "max": 4
+  },
+  {
+   "point": "ren5",
+   "meridian": "ren",
+   "depth": 5,
+   "p0": 0.47,
+   "expected": 1.727637,
+   "max": 4
+  },
+  {
+   "point": "ren6",
+   "meridian": "ren",
+   "depth": 6,
+   "p0": 0.44,
+   "expected": 1.7938560000000001,
+   "max": 4
+  },
+  {
+   "point": "ren7",
+   "meridian": "ren",
+   "depth": 7,
+   "p0": 0.41,
+   "expected": 1.8638190000000003,
+   "max": 4
+  },
+  {
+   "point": "ren8",
+   "meridian": "ren",
+   "depth": 8,
+   "p0": 0.38,
+   "expected": 1.93883376,
+   "max": 5
+  },
+  {
+   "point": "ren9",
+   "meridian": "ren",
+   "depth": 9,
+   "p0": 0.35,
+   "expected": 2.01928125,
+   "max": 5
+  },
+  {
+   "point": "chong1",
+   "meridian": "chong",
+   "depth": 1,
+   "p0": 0.6,
+   "expected": 1.48,
+   "max": 3
+  },
+  {
+   "point": "chong2",
+   "meridian": "chong",
+   "depth": 2,
+   "p0": 0.56,
+   "expected": 1.5498239999999999,
+   "max": 4
+  },
+  {
+   "point": "chong3",
+   "meridian": "chong",
+   "depth": 3,
+   "p0": 0.53,
+   "expected": 1.605783,
+   "max": 4
+  },
+  {
+   "point": "chong4",
+   "meridian": "chong",
+   "depth": 4,
+   "p0": 0.49,
+   "expected": 1.685491,
+   "max": 4
+  },
+  {
+   "point": "chong5",
+   "meridian": "chong",
+   "depth": 5,
+   "p0": 0.46,
+   "expected": 1.749304,
+   "max": 4
+  },
+  {
+   "point": "chong6",
+   "meridian": "chong",
+   "depth": 6,
+   "p0": 0.42,
+   "expected": 1.8400720000000002,
+   "max": 4
+  },
+  {
+   "point": "chong7",
+   "meridian": "chong",
+   "depth": 7,
+   "p0": 0.39,
+   "expected": 1.9131462099999998,
+   "max": 5
+  },
+  {
+   "point": "chong8",
+   "meridian": "chong",
+   "depth": 8,
+   "p0": 0.35,
+   "expected": 2.01928125,
+   "max": 5
+  },
+  {
+   "point": "dai1",
+   "meridian": "dai",
+   "depth": 1,
+   "p0": 0.6,
+   "expected": 1.48,
+   "max": 3
+  },
+  {
+   "point": "dai2",
+   "meridian": "dai",
+   "depth": 2,
+   "p0": 0.55,
+   "expected": 1.568125,
+   "max": 4
+  },
+  {
+   "point": "dai3",
+   "meridian": "dai",
+   "depth": 3,
+   "p0": 0.5,
+   "expected": 1.665,
+   "max": 4
+  },
+  {
+   "point": "dai4",
+   "meridian": "dai",
+   "depth": 4,
+   "p0": 0.45,
+   "expected": 1.7713750000000001,
+   "max": 4
+  },
+  {
+   "point": "dai5",
+   "meridian": "dai",
+   "depth": 5,
+   "p0": 0.4,
+   "expected": 1.888,
+   "max": 4
+  },
+  {
+   "point": "dai6",
+   "meridian": "dai",
+   "depth": 6,
+   "p0": 0.35,
+   "expected": 2.01928125,
+   "max": 5
+  },
+  {
+   "point": "yangwei1",
+   "meridian": "yangwei",
+   "depth": 1,
+   "p0": 0.6,
+   "expected": 1.48,
+   "max": 3
+  },
+  {
+   "point": "yangwei2",
+   "meridian": "yangwei",
+   "depth": 2,
+   "p0": 0.56,
+   "expected": 1.5498239999999999,
+   "max": 4
+  },
+  {
+   "point": "yangwei3",
+   "meridian": "yangwei",
+   "depth": 3,
+   "p0": 0.53,
+   "expected": 1.605783,
+   "max": 4
+  },
+  {
+   "point": "yangwei4",
+   "meridian": "yangwei",
+   "depth": 4,
+   "p0": 0.49,
+   "expected": 1.685491,
+   "max": 4
+  },
+  {
+   "point": "yangwei5",
+   "meridian": "yangwei",
+   "depth": 5,
+   "p0": 0.46,
+   "expected": 1.749304,
+   "max": 4
+  },
+  {
+   "point": "yangwei6",
+   "meridian": "yangwei",
+   "depth": 6,
+   "p0": 0.42,
+   "expected": 1.8400720000000002,
+   "max": 4
+  },
+  {
+   "point": "yangwei7",
+   "meridian": "yangwei",
+   "depth": 7,
+   "p0": 0.39,
+   "expected": 1.9131462099999998,
+   "max": 5
+  },
+  {
+   "point": "yangwei8",
+   "meridian": "yangwei",
+   "depth": 8,
+   "p0": 0.35,
+   "expected": 2.01928125,
+   "max": 5
+  },
+  {
+   "point": "yinwei1",
+   "meridian": "yinwei",
+   "depth": 1,
+   "p0": 0.6,
+   "expected": 1.48,
+   "max": 3
+  },
+  {
+   "point": "yinwei2",
+   "meridian": "yinwei",
+   "depth": 2,
+   "p0": 0.56,
+   "expected": 1.5498239999999999,
+   "max": 4
+  },
+  {
+   "point": "yinwei3",
+   "meridian": "yinwei",
+   "depth": 3,
+   "p0": 0.52,
+   "expected": 1.625152,
+   "max": 4
+  },
+  {
+   "point": "yinwei4",
+   "meridian": "yinwei",
+   "depth": 4,
+   "p0": 0.47,
+   "expected": 1.727637,
+   "max": 4
+  },
+  {
+   "point": "yinwei5",
+   "meridian": "yinwei",
+   "depth": 5,
+   "p0": 0.43,
+   "expected": 1.816753,
+   "max": 4
+  },
+  {
+   "point": "yinwei6",
+   "meridian": "yinwei",
+   "depth": 6,
+   "p0": 0.39,
+   "expected": 1.9131462099999998,
+   "max": 5
+  },
+  {
+   "point": "yinwei7",
+   "meridian": "yinwei",
+   "depth": 7,
+   "p0": 0.35,
+   "expected": 2.01928125,
+   "max": 5
+  },
+  {
+   "point": "yangqiao1",
+   "meridian": "yangqiao",
+   "depth": 1,
+   "p0": 0.6,
+   "expected": 1.48,
+   "max": 3
+  },
+  {
+   "point": "yangqiao2",
+   "meridian": "yangqiao",
+   "depth": 2,
+   "p0": 0.56,
+   "expected": 1.5498239999999999,
+   "max": 4
+  },
+  {
+   "point": "yangqiao3",
+   "meridian": "yangqiao",
+   "depth": 3,
+   "p0": 0.53,
+   "expected": 1.605783,
+   "max": 4
+  },
+  {
+   "point": "yangqiao4",
+   "meridian": "yangqiao",
+   "depth": 4,
+   "p0": 0.49,
+   "expected": 1.685491,
+   "max": 4
+  },
+  {
+   "point": "yangqiao5",
+   "meridian": "yangqiao",
+   "depth": 5,
+   "p0": 0.46,
+   "expected": 1.749304,
+   "max": 4
+  },
+  {
+   "point": "yangqiao6",
+   "meridian": "yangqiao",
+   "depth": 6,
+   "p0": 0.42,
+   "expected": 1.8400720000000002,
+   "max": 4
+  },
+  {
+   "point": "yangqiao7",
+   "meridian": "yangqiao",
+   "depth": 7,
+   "p0": 0.39,
+   "expected": 1.9131462099999998,
+   "max": 5
+  },
+  {
+   "point": "yangqiao8",
+   "meridian": "yangqiao",
+   "depth": 8,
+   "p0": 0.35,
+   "expected": 2.01928125,
+   "max": 5
+  },
+  {
+   "point": "yinqiao1",
+   "meridian": "yinqiao",
+   "depth": 1,
+   "p0": 0.6,
+   "expected": 1.48,
+   "max": 3
+  },
+  {
+   "point": "yinqiao2",
+   "meridian": "yinqiao",
+   "depth": 2,
+   "p0": 0.55,
+   "expected": 1.568125,
+   "max": 4
+  },
+  {
+   "point": "yinqiao3",
+   "meridian": "yinqiao",
+   "depth": 3,
+   "p0": 0.5,
+   "expected": 1.665,
+   "max": 4
+  },
+  {
+   "point": "yinqiao4",
+   "meridian": "yinqiao",
+   "depth": 4,
+   "p0": 0.45,
+   "expected": 1.7713750000000001,
+   "max": 4
+  },
+  {
+   "point": "yinqiao5",
+   "meridian": "yinqiao",
+   "depth": 5,
+   "p0": 0.4,
+   "expected": 1.888,
+   "max": 4
+  },
+  {
+   "point": "yinqiao6",
+   "meridian": "yinqiao",
+   "depth": 6,
+   "p0": 0.35,
+   "expected": 2.01928125,
+   "max": 5
+  }
+ ],
+ "attempts_by_p0": {
+  "0.60": {
+   "expected": 1.48,
+   "max": 3,
+   "dist": [
+    0.6,
+    0.32,
+    0.08
+   ]
+  },
+  "0.50": {
+   "expected": 1.665,
+   "max": 4,
+   "dist": [
+    0.5,
+    0.35,
+    0.135,
+    0.015
+   ]
+  },
+  "0.41": {
+   "expected": 1.8638,
+   "max": 4,
+   "dist": [
+    0.41,
+    0.3599,
+    0.1864,
+    0.0437
+   ]
+  },
+  "0.35": {
+   "expected": 2.0193,
+   "max": 5,
+   "dist": [
+    0.35,
+    0.3575,
+    0.2194,
+    0.0695,
+    0.0037
+   ]
+  }
+ },
+ "yinqiao_effect": {
+  "p0_0.35": [
+   2.0193,
+   1.8889
+  ]
+ },
+ "meridians": [
+  {
+   "meridian": "du",
+   "name": "督脈",
+   "len": 9,
+   "acu_points_all": 10.3,
+   "acu_points_offense": 10.3,
+   "last_point": 2.0,
+   "special_points": 2.5,
+   "special": "每出招 {a} 次，下一擊必定暴擊且傷害+{b}%",
+   "expected_attempts": 15.587
+  },
+  {
+   "meridian": "ren",
+   "name": "任脈",
+   "len": 9,
+   "acu_points_all": 9.92,
+   "acu_points_offense": 0,
+   "last_point": 1.67,
+   "special_points": 0.0,
+   "special": "生命低於 {a}% 時立即回復 {b}% 生命（冷卻 60 秒）",
+   "expected_attempts": 15.587
+  },
+  {
+   "meridian": "chong",
+   "name": "衝脈",
+   "len": 8,
+   "acu_points_all": 9.25,
+   "acu_points_offense": 9.25,
+   "last_point": 2.5,
+   "special_points": 2.2,
+   "special": "擊殺敵人後 {b} 秒內攻速+{a}%（再擊殺會刷新）",
+   "expected_attempts": 13.843
+  },
+  {
+   "meridian": "dai",
+   "name": "帶脈",
+   "len": 6,
+   "acu_points_all": 8.75,
+   "acu_points_offense": 0,
+   "last_point": 2.5,
+   "special_points": 0.0,
+   "special": "受到傷害後 {b} 秒內減傷+{a}%（冷卻 6 秒）",
+   "expected_attempts": 10.392
+  },
+  {
+   "meridian": "yangwei",
+   "name": "陽維脈",
+   "len": 8,
+   "acu_points_all": 6.521,
+   "acu_points_offense": 6.521,
+   "last_point": 0.938,
+   "special_points": 2.4,
+   "special": "暴擊時對周圍 {b} 公尺內的其他敵人造成 {a}% 傷害",
+   "expected_attempts": 13.843
+  },
+  {
+   "meridian": "yinwei",
+   "name": "陰維脈",
+   "len": 7,
+   "acu_points_all": 6.875,
+   "acu_points_offense": 4.875,
+   "last_point": 1.5,
+   "special_points": 1.3,
+   "special": "暴擊使敵人內傷 {b} 秒，期間受到的傷害+{a}%",
+   "expected_attempts": 12.132
+  },
+  {
+   "meridian": "yangqiao",
+   "name": "陽蹻脈",
+   "len": 8,
+   "acu_points_all": 8.763,
+   "acu_points_offense": 0,
+   "last_point": 1.6,
+   "special_points": 1.0,
+   "special": "衝刺冷卻-{a}%，衝刺後下一擊傷害+{b}%",
+   "expected_attempts": 13.843
+  },
+  {
+   "meridian": "yinqiao",
+   "name": "陰蹻脈",
+   "len": 6,
+   "acu_points_all": 6.5,
+   "acu_points_offense": 0,
+   "last_point": 2.0,
+   "special_points": 0.0,
+   "special": "破陣時額外獲得 {a}% 真氣；每區第一次刷新悟道碑免費",
+   "expected_attempts": 10.392
+  }
+ ],
+ "realm_steps": [
+  {
+   "k": 1,
+   "dmg_pct": 3.0,
+   "hp_pct": 3.0,
+   "points": 0.55
+  },
+  {
+   "k": 2,
+   "dmg_pct": 3.0,
+   "hp_pct": 3.0,
+   "points": 0.55
+  },
+  {
+   "k": 3,
+   "dmg_pct": 3.0,
+   "hp_pct": 3.0,
+   "points": 0.55
+  },
+  {
+   "k": 4,
+   "dmg_pct": 3.0,
+   "hp_pct": 3.0,
+   "points": 0.55
+  },
+  {
+   "k": 5,
+   "dmg_pct": 4.0,
+   "hp_pct": 4.0,
+   "points": 0.733
+  },
+  {
+   "k": 6,
+   "dmg_pct": 4.0,
+   "hp_pct": 4.0,
+   "points": 0.733
+  },
+  {
+   "k": 7,
+   "dmg_pct": 5.0,
+   "hp_pct": 5.0,
+   "points": 0.917
+  },
+  {
+   "k": 8,
+   "dmg_pct": 5.0,
+   "hp_pct": 5.0,
+   "points": 0.917
+  }
+ ],
+ "ren_du_points": 4.0,
+ "zhou_tian_points": 8.0,
+ "sim": {
+  "acu_attempts_mean": 75.77,
+  "acu_open_mean": 43.75,
+  "small_step_pct": {
+   "mean": 1.49,
+   "p90": 5.04
+  },
+  "jump_pct_by_k": {
+   "1": {
+    "n": 1500,
+    "mean": 13.57
+   },
+   "2": {
+    "n": 1500,
+    "mean": 6.66
+   },
+   "3": {
+    "n": 1500,
+    "mean": 3.58
+   },
+   "4": {
+    "n": 1500,
+    "mean": 2.25
+   },
+   "5": {
+    "n": 1481,
+    "mean": 0.79
+   },
+   "6": {
+    "n": 230,
+    "mean": 0.2
+   }
+  },
+  "complete_stage_by_k": {
+   "1": {
+    "share_of_runs": 1.0,
+    "p10": 3,
+    "p50": 4,
+    "p90": 5
+   },
+   "2": {
+    "share_of_runs": 1.0,
+    "p10": 7,
+    "p50": 7,
+    "p90": 7
+   },
+   "3": {
+    "share_of_runs": 1.0,
+    "p10": 9,
+    "p50": 9,
+    "p90": 10
+   },
+   "4": {
+    "share_of_runs": 1.0,
+    "p10": 12,
+    "p50": 13,
+    "p90": 14
+   },
+   "5": {
+    "share_of_runs": 0.987,
+    "p10": 16,
+    "p50": 17,
+    "p90": 19
+   },
+   "6": {
+    "share_of_runs": 0.153,
+    "p10": 19,
+    "p50": 20,
+    "p90": 20
+   }
+  },
+  "completed_meridian_share": {
+   "du": 1.0,
+   "ren": 0.0,
+   "chong": 1.0,
+   "dai": 0.153,
+   "yangwei": 1.0,
+   "yinwei": 1.0,
+   "yangqiao": 0.987,
+   "yinqiao": 0.0
+  },
+  "realm_by_stage": {
+   "1": {
+    "p10": 0,
+    "p50": 0,
+    "p90": 0
+   },
+   "2": {
+    "p10": 0,
+    "p50": 0,
+    "p90": 0
+   },
+   "3": {
+    "p10": 0,
+    "p50": 0,
+    "p90": 1
+   },
+   "4": {
+    "p10": 0,
+    "p50": 1,
+    "p90": 1
+   },
+   "5": {
+    "p10": 1,
+    "p50": 1,
+    "p90": 1
+   },
+   "6": {
+    "p10": 1,
+    "p50": 1,
+    "p90": 1
+   },
+   "7": {
+    "p10": 2,
+    "p50": 2,
+    "p90": 2
+   },
+   "8": {
+    "p10": 2,
+    "p50": 2,
+    "p90": 2
+   },
+   "9": {
+    "p10": 2,
+    "p50": 3,
+    "p90": 3
+   },
+   "10": {
+    "p10": 3,
+    "p50": 3,
+    "p90": 3
+   },
+   "11": {
+    "p10": 3,
+    "p50": 3,
+    "p90": 3
+   },
+   "12": {
+    "p10": 3,
+    "p50": 3,
+    "p90": 4
+   },
+   "13": {
+    "p10": 3,
+    "p50": 4,
+    "p90": 4
+   },
+   "14": {
+    "p10": 4,
+    "p50": 4,
+    "p90": 4
+   },
+   "15": {
+    "p10": 4,
+    "p50": 4,
+    "p90": 4
+   },
+   "16": {
+    "p10": 4,
+    "p50": 4,
+    "p90": 5
+   },
+   "17": {
+    "p10": 4,
+    "p50": 5,
+    "p90": 5
+   },
+   "18": {
+    "p10": 4,
+    "p50": 5,
+    "p90": 5
+   },
+   "19": {
+    "p10": 5,
+    "p50": 5,
+    "p90": 5
+   },
+   "20": {
+    "p10": 5,
+    "p50": 5,
+    "p90": 6
+   }
+  },
+  "meridian_share_by_stage": {
+   "1": 0.148,
+   "2": 0.221,
+   "3": 0.277,
+   "4": 0.325,
+   "5": 0.242,
+   "6": 0.292,
+   "7": 0.364,
+   "8": 0.353,
+   "9": 0.367,
+   "10": 0.296,
+   "11": 0.289,
+   "12": 0.288,
+   "13": 0.289,
+   "14": 0.281,
+   "15": 0.248,
+   "16": 0.239,
+   "17": 0.234,
+   "18": 0.229,
+   "19": 0.223,
+   "20": 0.208
+  },
+  "dps_by_stage": {
+   "1": {
+    "p10": 130,
+    "p50": 130,
+    "p90": 130
+   },
+   "2": {
+    "p10": 160,
+    "p50": 180,
+    "p90": 230
+   },
+   "3": {
+    "p10": 204,
+    "p50": 238,
+    "p90": 301
+   },
+   "4": {
+    "p10": 275,
+    "p50": 332,
+    "p90": 424
+   },
+   "5": {
+    "p10": 471,
+    "p50": 545,
+    "p90": 648
+   },
+   "6": {
+    "p10": 537,
+    "p50": 606,
+    "p90": 727
+   },
+   "7": {
+    "p10": 606,
+    "p50": 688,
+    "p90": 823
+   },
+   "8": {
+    "p10": 708,
+    "p50": 798,
+    "p90": 955
+   },
+   "9": {
+    "p10": 777,
+    "p50": 872,
+    "p90": 1048
+   },
+   "10": {
+    "p10": 1023,
+    "p50": 1158,
+    "p90": 1380
+   },
+   "11": {
+    "p10": 1098,
+    "p50": 1238,
+    "p90": 1477
+   },
+   "12": {
+    "p10": 1154,
+    "p50": 1306,
+    "p90": 1559
+   },
+   "13": {
+    "p10": 1204,
+    "p50": 1370,
+    "p90": 1633
+   },
+   "14": {
+    "p10": 1263,
+    "p50": 1439,
+    "p90": 1719
+   },
+   "15": {
+    "p10": 1416,
+    "p50": 1637,
+    "p90": 1943
+   },
+   "16": {
+    "p10": 1473,
+    "p50": 1705,
+    "p90": 2025
+   },
+   "17": {
+    "p10": 1526,
+    "p50": 1766,
+    "p90": 2098
+   },
+   "18": {
+    "p10": 1569,
+    "p50": 1824,
+    "p90": 2186
+   },
+   "19": {
+    "p10": 1611,
+    "p50": 1872,
+    "p90": 2258
+   },
+   "20": {
+    "p10": 1714,
+    "p50": 2018,
+    "p90": 2463
+   }
+  },
+  "jump_pct_by_meridian": {
+   "chong": 13.57,
+   "du": 6.66,
+   "yangwei": 3.58,
+   "yinwei": 2.25,
+   "yangqiao": 0.79,
+   "dai": 0.2
+  }
+ },
+ "sample_run": [
+  {
+   "stage": 1,
+   "mid": "chong",
+   "depth": 1,
+   "done": false,
+   "before": 130.0,
+   "after": 137.5
+  },
+  {
+   "stage": 1,
+   "mid": "chong",
+   "depth": 2,
+   "done": false,
+   "before": 137.5,
+   "after": 145.0
+  },
+  {
+   "stage": 1,
+   "mid": "chong",
+   "depth": 3,
+   "done": false,
+   "before": 145.0,
+   "after": 153.0
+  },
+  {
+   "stage": 2,
+   "mid": "chong",
+   "depth": 4,
+   "done": false,
+   "before": 188.0,
+   "after": 198.0
+  },
+  {
+   "stage": 3,
+   "mid": "chong",
+   "depth": 5,
+   "done": false,
+   "before": 205.3,
+   "after": 215.3
+  },
+  {
+   "stage": 3,
+   "mid": "chong",
+   "depth": 6,
+   "done": false,
+   "before": 215.3,
+   "after": 227.8
+  },
+  {
+   "stage": 4,
+   "mid": "chong",
+   "depth": 7,
+   "done": false,
+   "before": 334.2,
+   "after": 346.2
+  },
+  {
+   "stage": 5,
+   "mid": "chong",
+   "depth": 8,
+   "done": true,
+   "before": 491.6,
+   "after": 541.6
+  },
+  {
+   "stage": 5,
+   "mid": "du",
+   "depth": 1,
+   "done": false,
+   "before": 541.6,
+   "after": 549.6
+  },
+  {
+   "stage": 6,
+   "mid": "du",
+   "depth": 2,
+   "done": false,
+   "before": 612.6,
+   "after": 620.6
+  },
+  {
+   "stage": 6,
+   "mid": "du",
+   "depth": 3,
+   "done": false,
+   "before": 620.6,
+   "after": 630.6
+  },
+  {
+   "stage": 6,
+   "mid": "du",
+   "depth": 4,
+   "done": false,
+   "before": 630.6,
+   "after": 640.6
+  },
+  {
+   "stage": 6,
+   "mid": "du",
+   "depth": 5,
+   "done": false,
+   "before": 640.6,
+   "after": 645.6
+  },
+  {
+   "stage": 7,
+   "mid": "du",
+   "depth": 6,
+   "done": false,
+   "before": 701.5,
+   "after": 713.5
+  },
+  {
+   "stage": 7,
+   "mid": "du",
+   "depth": 7,
+   "done": false,
+   "before": 713.5,
+   "after": 728.5
+  },
+  {
+   "stage": 7,
+   "mid": "du",
+   "depth": 8,
+   "done": false,
+   "before": 728.5,
+   "after": 743.5
+  },
+  {
+   "stage": 7,
+   "mid": "du",
+   "depth": 9,
+   "done": true,
+   "before": 743.5,
+   "after": 791.5
+  },
+  {
+   "stage": 8,
+   "mid": "yangwei",
+   "depth": 1,
+   "done": false,
+   "before": 797.1,
+   "after": 800.9
+  },
+  {
+   "stage": 8,
+   "mid": "yangwei",
+   "depth": 2,
+   "done": false,
+   "before": 800.9,
+   "after": 808.4
+  },
+  {
+   "stage": 9,
+   "mid": "yangwei",
+   "depth": 3,
+   "done": false,
+   "before": 821.0,
+   "after": 829.3
+  },
+  {
+   "stage": 9,
+   "mid": "yangwei",
+   "depth": 4,
+   "done": false,
+   "before": 829.3,
+   "after": 834.3
+  },
+  {
+   "stage": 10,
+   "mid": "yangwei",
+   "depth": 5,
+   "done": false,
+   "before": 1092.4,
+   "after": 1104.9
+  },
+  {
+   "stage": 10,
+   "mid": "yangwei",
+   "depth": 6,
+   "done": false,
+   "before": 1104.9,
+   "after": 1111.2
+  },
+  {
+   "stage": 11,
+   "mid": "yangwei",
+   "depth": 7,
+   "done": false,
+   "before": 1149.9,
+   "after": 1162.4
+  },
+  {
+   "stage": 11,
+   "mid": "yangwei",
+   "depth": 8,
+   "done": true,
+   "before": 1162.4,
+   "after": 1198.8
+  },
+  {
+   "stage": 12,
+   "mid": "yinwei",
+   "depth": 1,
+   "done": false,
+   "before": 1211.1,
+   "after": 1217.4
+  },
+  {
+   "stage": 12,
+   "mid": "yinwei",
+   "depth": 2,
+   "done": false,
+   "before": 1217.4,
+   "after": 1217.4
+  },
+  {
+   "stage": 12,
+   "mid": "yinwei",
+   "depth": 3,
+   "done": false,
+   "before": 1217.4,
+   "after": 1224.9
+  },
+  {
+   "stage": 13,
+   "mid": "yinwei",
+   "depth": 4,
+   "done": false,
+   "before": 1292.1,
+   "after": 1302.1
+  },
+  {
+   "stage": 13,
+   "mid": "yinwei",
+   "depth": 5,
+   "done": false,
+   "before": 1302.1,
+   "after": 1312.1
+  },
+  {
+   "stage": 13,
+   "mid": "yinwei",
+   "depth": 6,
+   "done": false,
+   "before": 1312.1,
+   "after": 1312.1
+  },
+  {
+   "stage": 14,
+   "mid": "yinwei",
+   "depth": 7,
+   "done": true,
+   "before": 1355.2,
+   "after": 1386.2
+  },
+  {
+   "stage": 14,
+   "mid": "yangqiao",
+   "depth": 1,
+   "done": false,
+   "before": 1386.2,
+   "after": 1386.2
+  },
+  {
+   "stage": 15,
+   "mid": "yangqiao",
+   "depth": 2,
+   "done": false,
+   "before": 1620.6,
+   "after": 1620.6
+  },
+  {
+   "stage": 16,
+   "mid": "yangqiao",
+   "depth": 3,
+   "done": false,
+   "before": 1691.6,
+   "after": 1691.6
+  },
+  {
+   "stage": 16,
+   "mid": "yangqiao",
+   "depth": 4,
+   "done": false,
+   "before": 1691.6,
+   "after": 1691.6
+  },
+  {
+   "stage": 17,
+   "mid": "yangqiao",
+   "depth": 5,
+   "done": false,
+   "before": 1704.2,
+   "after": 1704.2
+  },
+  {
+   "stage": 17,
+   "mid": "yangqiao",
+   "depth": 6,
+   "done": false,
+   "before": 1704.2,
+   "after": 1704.2
+  },
+  {
+   "stage": 17,
+   "mid": "yangqiao",
+   "depth": 7,
+   "done": false,
+   "before": 1704.2,
+   "after": 1704.2
+  },
+  {
+   "stage": 18,
+   "mid": "yangqiao",
+   "depth": 8,
+   "done": true,
+   "before": 1709.8,
+   "after": 1723.8
+  },
+  {
+   "stage": 18,
+   "mid": "dai",
+   "depth": 1,
+   "done": false,
+   "before": 1723.8,
+   "after": 1723.8
+  },
+  {
+   "stage": 19,
+   "mid": "dai",
+   "depth": 2,
+   "done": false,
+   "before": 1743.4,
+   "after": 1743.4
+  }
+ ]
+}
