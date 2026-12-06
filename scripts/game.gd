@@ -1123,7 +1123,7 @@ func describe(c: Dictionary) -> Dictionary:
 func _setup_input() -> void:
 	var keys := {
 		"move_forward": [KEY_W], "move_back": [KEY_S], "move_left": [KEY_A], "move_right": [KEY_D],
-		"jump": [KEY_SPACE], "dash": [KEY_SHIFT], "interact": [KEY_F], "inventory": [KEY_TAB], "meridian": [KEY_K],
+		"jump": [KEY_SPACE], "dash": [KEY_SHIFT], "burst": [KEY_C], "interact": [KEY_F], "inventory": [KEY_TAB], "meridian": [KEY_K],
 		"pause": [KEY_ESCAPE],
 	}
 	for a in keys:

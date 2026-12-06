@@ -250,7 +250,8 @@ func _physics_process(delta: float) -> void:
 		else:
 			_pose.rotation.x = lerp_angle(_pose.rotation.x, -PI / 2.0 if lying else 0.0, minf(1.0, delta * 16.0))
 			_pose.position.y = lerpf(_pose.position.y, 0.35 * size if lying else 0.0, minf(1.0, delta * 16.0))
-		_was_down = lying
+		# 浮空也算：浮空效率太低時落地直接起身，同樣要播起身動作
+		_was_down = lying or cs.base == CombatState.S.AIR
 	if not cs.can_act():
 		# 受擊、浮空、倒地：不能行動，招式被打斷
 		_stun_t = maxf(_stun_t, delta)
@@ -1505,6 +1506,18 @@ func is_slowed() -> bool:
 func apply_vuln(pct: float, dur: float) -> void:
 	_vuln = maxf(_vuln, pct)
 	_vuln_t = maxf(_vuln_t, dur)
+
+
+## 被玩家的金蟬脫殼震開：往外推（精英、首領依體型減少），沒有霸體的會吃短暫硬直
+func burst_push(from: Vector3, dist: float, stun_s: float) -> void:
+	if dead or not cs.hittable():
+		return
+	var away := Vector3(global_position.x - from.x, 0.0, global_position.z - from.z)
+	away = away.normalized() if away.length() > 0.05 else _away
+	if not cs.has_armor():
+		cs.apply_hit({"hitstun_s": stun_s})
+		_abort_move()
+	_knock = away * dist * _knock_mass() * float(Data.feel.knock_decay)
 
 
 func stun(t: float) -> void:
