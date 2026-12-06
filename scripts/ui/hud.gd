@@ -179,6 +179,7 @@ const SKILL_KEYS := ["右鍵", "Q", "E", "R", "1", "2", "3", "V"]
 var skill_ui: Array = []           # 每格 {frame, cd, num, name}
 var rage_bar: ComicBar
 var _skill_char := ""
+var burst_ui := {}                  # 金蟬脫殼（C）：剩餘次數
 
 
 func _build_skills() -> void:
@@ -214,6 +215,24 @@ func _build_skills() -> void:
 		nm.clip_text = true
 		_at(nm, x - 4, y + w + 2, w + 8, 18, 0.5, 1)
 		skill_ui.append({"frame": frame, "cd": cd, "num": num, "name": nm, "h": w - 2})
+	# 金蟬脫殼：接在技能列右邊；受擊或浮空時才能用
+	var bx := x0 + 8 * (w + gap) + 6
+	var bf := UIKit.box("chip", "", 0)
+	bf.fill = UIKit.INK
+	bf.border = UIKit.BONE
+	_at(bf, bx, y, w, w, 0.5, 1)
+	var bn := UIKit.label("", 24, UIKit.BONE, HORIZONTAL_ALIGNMENT_CENTER)
+	_at(bn, bx, y + 16, w, 30, 0.5, 1)
+	var bk := UIKit.box("chip", "", 0)
+	bk.fill = UIKit.BONE
+	bk.border = UIKit.BONE
+	var bkl := UIKit.label("C", 13, UIKit.INK, HORIZONTAL_ALIGNMENT_CENTER)
+	bk.add_child(bkl)
+	_at(bk, bx, y, 24, 18, 0.5, 1)
+	var bnm := UIKit.label("脫殼", 12, UIKit.BONE, HORIZONTAL_ALIGNMENT_CENTER)
+	bnm.tooltip_text = "金蟬脫殼：受擊或浮空時使用，無敵並震開周圍所有人"
+	_at(bnm, bx - 4, y + w + 2, w + 8, 18, 0.5, 1)
+	burst_ui = {"frame": bf, "num": bn, "name": bnm}
 
 
 func _refresh_skills() -> void:
@@ -240,6 +259,11 @@ func _refresh_skills() -> void:
 		u.cd.size.y = float(u.h) * frac
 		u.num.text = str(int(ceil(left))) if left > 0.05 else ""
 		u.name.modulate.a = 0.5 if frac > 0.0 else 1.0
+	if not burst_ui.is_empty():
+		var n: int = player.burst_charges
+		burst_ui.num.text = "×%d" % n
+		burst_ui.frame.border = UIKit.EMBER if player.can_burst() else (UIKit.BONE if n > 0 else UIKit.DIM)
+		burst_ui.name.modulate.a = 1.0 if n > 0 else 0.5
 
 
 func _build_zone() -> void:

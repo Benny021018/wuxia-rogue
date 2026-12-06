@@ -3,8 +3,9 @@ hit_down_time_s,0.2,著地後連續未受追擊才起身的秒數
 getup_invincible_s,0.9,起身無敵時間（倒地結束、浮空落地都會觸發）
 down_hit_launch_h_m,1.0,倒地時被打到的最低浮空高度（招式本身的浮空高度更高就用招式的）
 air_hit_pop_h_m,0.6,浮空中被不帶浮空的招式打到時，往上彈的高度
-juggle_decay,0.85,浮空連段衰減：每多打一下，浮空高度乘這個比例（避免無限連）
-juggle_min_h_m,0.15,浮空高度衰減到這以下就不再往上彈
+air_eff_per_landing,0.6,浮空效率：每碰到一次地板就乘這個比例（起身後恢復 100%）；所有浮空高度＝招式自己的高度×目前效率
+air_eff_min,0.4,浮空效率低於這個值時，碰到地板直接起身（起身無敵），連段結束
+juggle_min_h_m,0.15,浮空高度（乘上效率後）低於這個值就不再往上彈
 air_gravity,22,浮空時的重力（公尺／秒²）
 air_min_time_s,0.12,起飛後至少這麼久才判定落地
 armor_break_s,2.5,常駐霸體（精英、首領）被破除後，這段時間沒有霸體
@@ -53,3 +54,9 @@ enemy_push_elite_m,0.9,精英近戰的擊退距離
 enemy_push_boss_m,1.4,首領近戰的擊退距離
 enemy_proj_push_m,0.3,敵人飛行道具的擊退距離
 enemy_aoe_push_m,1.2,敵人範圍攻擊（預警圈）的擊退距離
+burst_charges_start,1,金蟬脫殼：每局開始時的次數（擂台每條命重置）
+burst_refill_hp_pct,40,氣血第一次掉到這個百分比以下時，金蟬脫殼次數 +1（每局一次）
+burst_invincible_s,0.5,金蟬脫殼的無敵時間
+burst_radius_m,4,金蟬脫殼震開周圍的範圍（公尺）
+burst_push_m,5,金蟬脫殼把周圍的人推開的距離（精英、首領依體型減少）
+burst_stun_s,0.4,被金蟬脫殼震開的人的硬直（常駐霸體不吃）

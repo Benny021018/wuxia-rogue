@@ -342,6 +342,8 @@ func _round_reset() -> void:
 		p.dash_cd = 0
 		p.net_dash = false
 		p.net_jump = false
+		p.net_burst = false
+		p.reset_burst()
 		p.hit_guard = 0
 		p.duel_poison_left = 0
 		p.duel_poison = 0
@@ -598,7 +600,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if match_menu.visible or local_slot != 1 or not round_active or waiting_rewards:
 		return
-	for action in PLAYER.ACTIONS + ["dash","jump"]:
+	for action in PLAYER.ACTIONS + ["dash","jump","burst"]:
 		if event.is_action_pressed(action):
 			sent_action += 1
 			_action.rpc_id(1,epoch,sent_action,action,fighters[1].yaw,fighters[1].pitch)
@@ -639,6 +641,8 @@ func _action(round_id: int, number: int, action: String, yaw: float, pitch: floa
 		p.net_dash = true
 	elif action == "jump":
 		p.net_jump = true
+	elif action == "burst":
+		p.net_burst = true
 	elif action in PLAYER.ACTIONS:
 		p.use(action)
 
@@ -672,7 +676,7 @@ func _send_snapshot() -> void:
 		actors.append({
 			"pos": p.position, "velocity": p.velocity, "yaw": p.body_yaw,
 			"hp": p.hp, "shield": p.shield, "state": p.cs.base, "state_left": p.cs.t,
-			"rage": p.runner.rage, "clip": p.model.current, "invincible": p.cs.inv_t, "armor": p.cs.armor_t, "invuln": p.invuln_t, "demon": p.demon_t,
+			"rage": p.runner.rage, "burst": p.burst_charges, "clip": p.model.current, "invincible": p.cs.inv_t, "armor": p.cs.armor_t, "invuln": p.invuln_t, "demon": p.demon_t,
 			"cooldowns": p.runner.cds, "move_id": p.runner.move.get("move_id",""), "time": p.runner.t,
 			"fired": p.runner.fired, "combo": p.runner.combo, "speed": p.runner.speed,
 			"dir": p.runner.dir, "pitch": p.model.rotation.x, "clip_time": p.model.anim.current_animation_position if p.model.anim.is_playing() else 0.0,
@@ -766,6 +770,7 @@ func _snapshot(round_id: int, serial: int, confirmed_action: int, actors: Array,
 		p.demon_t = actor.demon
 		p.model.set_defense(p.cs.state() == CombatState.S.ARMOR, p.damage_immune())
 		p.runner.rage = actor.rage
+		p.burst_charges = int(actor.get("burst", p.burst_charges))
 		if p.cs.base == CombatState.S.AIR and i == 0:
 			p.model.rotation.x = CombatState.airborne_pitch()
 		if i == local_slot and p.cs.base == CombatState.S.AIR:

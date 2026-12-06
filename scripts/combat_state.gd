@@ -6,7 +6,8 @@ extends RefCounted
 ##   倒地　　無法操控；再被打到就浮空；時間到沒被打 → 起身無敵 → 正常
 ##   霸體　　照樣受傷、吃頓幀，但不進入受擊；可操控。帶「破霸體」的招式才打得斷
 ##   無敵　　可操控，打不到
-##   浮空　　無法操控；被打會再往上彈（逐次衰減）；碰到地板 → 倒地等待追擊 → 起身無敵 → 正常
+##   浮空　　無法操控；被打會再往上彈（高度＝招式自己的高度×浮空效率，空中不衰減）；
+##           碰到地板 → 浮空效率下降；效率仍夠就倒地等待追擊，效率太低就直接起身無敵
 ## 數值在 data/combat_state_config.csv；每一下攻擊的硬直、浮空高度、是否浮空、
 ## 是否破霸體、是否擊倒在 data/move_hits.csv。
 ## 這個類別只管狀態與計時；位移（浮空的垂直速度）由擁有者依 apply_hit() 的結果套用。
@@ -24,6 +25,7 @@ var armor_always := false     # 常駐霸體（精英、首領）
 var armor_broken_t := 0.0     # 常駐霸體被破除後的空窗
 var hitstun_mult := 1.0       # 硬直倍率（精英、首領較短）
 var juggle := 0               # 這次浮空已經被追打幾下
+var air_eff := 1.0            # 浮空效率：每碰到一次地板就下降，起身後恢復
 var _last := S.NORMAL
 
 
@@ -83,13 +85,22 @@ func apply_hit(hit: Dictionary) -> Dictionary:
 	out.taken = true
 	var launch := int(hit.get("launch", 0)) == 1
 	var h := float(hit.get("launch_h_m", 0.0))
+	# 常駐霸體（精英、首領）的空窗結束後，就算還在空中或倒地也不能再被挑起
+	var rearmed := armor_always and armor_broken_t <= 0.0
+	if (base == S.DOWN or base == S.AIR) and rearmed:
+		out.absorbed = true
+		_emit()
+		out.state = state()
+		return out
 	if base == S.DOWN:
-		# 倒地被打 → 浮空
-		out.launch_v = _launch(maxf(h if launch else 0.0, cfg("down_hit_launch_h_m")))
+		# 倒地被打 → 浮空（高度乘上目前的浮空效率）
+		var lift := maxf(h if launch else 0.0, cfg("down_hit_launch_h_m")) * air_eff
+		if lift >= cfg("juggle_min_h_m"):
+			out.launch_v = _launch(lift)
 	elif base == S.AIR:
-		# 浮空追打：往上彈，高度逐次衰減
+		# 浮空追打：往上彈；空中不衰減，高度＝招式自己的高度×浮空效率
 		juggle += 1
-		var pop := (h if launch else cfg("air_hit_pop_h_m")) * pow(cfg("juggle_decay"), juggle)
+		var pop := (h if launch else cfg("air_hit_pop_h_m")) * air_eff
 		if pop >= cfg("juggle_min_h_m"):
 			out.launch_v = _launch(pop, false)
 	else:
@@ -144,8 +155,13 @@ func tick(delta: float, on_floor: bool) -> void:
 		S.AIR:
 			t += delta
 			if on_floor and t >= cfg("air_min_time_s"):
-				base = S.DOWN
-				t = cfg("hit_down_time_s")
+				# 碰到地板：浮空效率下降；太低（或霸體已恢復）就直接起身，否則倒地等待追擊
+				air_eff *= cfg("air_eff_per_landing")
+				if air_eff < cfg("air_eff_min") or (armor_always and armor_broken_t <= 0.0):
+					_get_up()
+				else:
+					base = S.DOWN
+					t = cfg("hit_down_time_s")
 	_emit()
 
 
@@ -153,7 +169,18 @@ func _get_up() -> void:
 	base = S.NORMAL
 	t = 0.0
 	juggle = 0
+	air_eff = 1.0
 	inv_t = maxf(inv_t, cfg("getup_invincible_s"))
+
+
+## 金蟬脫殼：受擊或浮空時強制脫離，回到可操控並給無敵
+func break_free(inv: float) -> void:
+	base = S.NORMAL
+	t = 0.0
+	juggle = 0
+	air_eff = 1.0
+	inv_t = maxf(inv_t, inv)
+	_emit()
 
 
 func reset() -> void:
@@ -163,6 +190,7 @@ func reset() -> void:
 	armor_t = 0.0
 	armor_broken_t = 0.0
 	juggle = 0
+	air_eff = 1.0
 	_emit()
 
 

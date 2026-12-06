@@ -99,6 +99,7 @@ func _run_character(cid: String) -> void:
 		await _check_cover_tactics(world, player)
 		await _check_hit_reactions(world)
 		await _check_game_feel(world, player)
+		_check_burst(player)
 		await _check_third_person(world, player)
 		await _check_knockback(world, player)
 		await _check_enemy_ai(world, player)
@@ -715,24 +716,35 @@ func _check_combat_state() -> void:
 	r = c.apply_hit(launcher)
 	_check(c.state() == S.INVINCIBLE and not r.taken and c.can_act(), "無敵時打不到，可操控")
 	c.reset()
-	# 浮空：不能操控；追打再彈起且逐次衰減；落地起身無敵
+	# 浮空：不能操控；空中追打不衰減；每碰到一次地板浮空效率下降，太低就直接起身無敵
+	var g := CombatState.cfg("air_gravity")
+	var per := CombatState.cfg("air_eff_per_landing")
 	r = c.apply_hit(launcher)
 	var v0: float = r.launch_v
 	_check(c.state() == S.AIR and not c.can_act() and v0 > 0.0, "浮空招把目標打上半空")
 	c.tick(0.2, false)
 	var r1: Dictionary = c.apply_hit(hit)
 	var r2: Dictionary = c.apply_hit(hit)
-	_check(r1.launch_v > 0.0 and r2.launch_v < r1.launch_v and c.state() == S.AIR, "浮空追打會再彈起，高度逐次衰減")
+	var r2b: Dictionary = c.apply_hit(launcher)
+	_check(r1.launch_v > 0.0 and absf(r2.launch_v - r1.launch_v) < 0.001 and c.state() == S.AIR, "空中追打不衰減，可以一直連")
+	_check(absf(r2b.launch_v - v0) < 0.001, "空中被浮空招打到用招式自己的高度")
 	c.tick(0.2, true)
+	_check(c.state() == S.DOWN and absf(c.air_eff - per) < 0.0001, "第一次落地：浮空效率下降，倒地等待追擊")
 	c.tick(0.19, true)
 	_check(c.state() == S.DOWN and c.hittable(), "著地後未滿 0.2 秒仍可追擊")
 	r = c.apply_hit(hit)
-	_check(c.state() == S.AIR and r.launch_v > 0.0, "落地窗口追擊會再次浮空")
+	var lift := sqrt(2.0 * g * CombatState.cfg("down_hit_launch_h_m") * per)
+	_check(c.state() == S.AIR and absf(r.launch_v - lift) < 0.001, "倒地追擊重新浮空，高度乘上浮空效率")
+	c.tick(0.2, false)
+	var r3: Dictionary = c.apply_hit(hit)
+	_check(r3.launch_v > 0.0 and r3.launch_v < r1.launch_v, "落地一次後，空中追打也變低")
 	c.tick(0.2, true)
-	c.tick(0.19, true)
-	_check(c.state() == S.DOWN, "再次落地重新等待")
-	c.tick(0.011, true)
-	_check(c.state() == S.INVINCIBLE and c.can_act(), "浮空落地觸發起身無敵")
+	if per * per < CombatState.cfg("air_eff_min"):
+		_check(c.state() == S.INVINCIBLE and c.can_act() and c.air_eff == 1.0, "浮空效率低於門檻：落地直接起身無敵")
+	else:
+		_check(c.state() == S.DOWN, "浮空效率仍夠：再次倒地等待追擊")
+		c.tick(Data.combat_state.hit_down_time_s + 0.01, true)
+		_check(c.state() == S.INVINCIBLE and c.can_act(), "倒地沒被打，起身無敵")
 	c.tick(Data.combat_state.getup_invincible_s + 0.01, true)
 	_check(c.state() == S.NORMAL, "起身無敵結束回到正常")
 	# 倒地：不能操控；被打就浮空；沒被打則起身無敵
@@ -755,6 +767,59 @@ func _check_combat_state() -> void:
 	_check(e.state() == S.HIT, "霸體被破除後的空窗內會吃硬直")
 	e.tick(Data.combat_state.armor_break_s, true)
 	_check(e.state() == S.ARMOR, "空窗結束恢復霸體")
+	# 空窗中被挑空、空窗在空中結束：不能再被挑，落地直接起身
+	e.reset()
+	e.apply_hit(breaker)
+	e.tick(0.5, true)
+	r = e.apply_hit(launcher)
+	_check(e.state() == S.AIR, "霸體空窗內可以被挑空")
+	e.tick(Data.combat_state.armor_break_s, false)
+	r = e.apply_hit(hit)
+	_check(r.absorbed and float(r.launch_v) == 0.0, "空窗結束後在空中不能再被挑")
+	e.tick(0.2, true)
+	_check(e.can_act(), "霸體恢復後落地直接起身")
+
+
+## 金蟬脫殼：只能在受擊或浮空時用；用完回到可操控並無敵；氣血第一次掉到門檻以下補一次
+func _check_burst(player) -> void:
+	var S := CombatState.S
+	var keep_hp: float = player.hp
+	var keep_shield: float = player.shield
+	var keep_invuln: float = player.invuln_t
+	player.invuln_t = 0.0
+	player.cs.reset()
+	player.reset_burst()
+	var start: int = player.burst_charges
+	_check(start == int(CombatState.cfg("burst_charges_start")), "金蟬脫殼：開局次數")
+	_check(not player.try_burst() and player.burst_charges == start, "正常狀態不能用金蟬脫殼")
+	player.cs.apply_hit({"hitstun_s": 0.5})
+	_check(player.can_burst(), "受擊時可以用金蟬脫殼")
+	_check(player.try_burst() and player.burst_charges == start - 1, "使用後次數減一")
+	_check(player.cs.can_act() and player.cs.state() == S.INVINCIBLE, "金蟬脫殼後回到可操控並無敵")
+	player.cs.reset()
+	player.burst_charges = 0
+	player.cs.apply_hit({"hitstun_s": 0.5})
+	_check(not player.can_burst(), "沒有次數時受擊也不能用")
+	player.cs.reset()
+	player.burst_charges = 1
+	player.cs.apply_hit({"hitstun_s": 0.4, "launch": 1, "launch_h_m": 1.5})
+	_check(player.cs.base == S.AIR and player.can_burst(), "浮空時可以用金蟬脫殼")
+	player.cs.reset()
+	player.cs.apply_hit({"hitstun_s": 0.4, "knockdown": 1})
+	_check(player.cs.base == S.DOWN and not player.can_burst(), "倒地時不能用金蟬脫殼")
+	player.cs.reset()
+	var before: int = player.burst_charges
+	player.shield = 0.0
+	player.hp = player.build.max_hp() * (CombatState.cfg("burst_refill_hp_pct") + 0.5) / 100.0
+	player.take_damage(player.build.max_hp() * 0.05, null, true)
+	_check(player.burst_refilled and player.burst_charges == before + 1, "氣血掉到門檻以下補一次金蟬脫殼")
+	player.take_damage(1.0, null, true)
+	_check(player.burst_charges == before + 1, "每局只補一次")
+	player.hp = keep_hp
+	player.shield = keep_shield
+	player.invuln_t = keep_invuln
+	player.cs.reset()
+	player.reset_burst()
 
 
 func _check_audio_settings() -> void:

@@ -87,6 +87,9 @@ var model                          # 角色模型
 var pivot: Node3D                  # 鏡頭俯仰軸（在角色肩膀高度）
 var body_yaw := 0.0                # 模型朝向（世界座標）
 var hit_guard := 0.0               # 受擊保護剩餘時間
+var burst_charges := 0             # 金蟬脫殼剩餘次數
+var burst_refilled := false        # 這局是否已經因低血量補過一次
+var net_burst := false             # 區網：對方按了金蟬脫殼
 var _cur_hit := {}                 # 這次 deal() 要帶給敵人的狀態屬性
 var _down_anim_t := 0.0
 var _was_floor := true
@@ -123,6 +126,7 @@ func _ready() -> void:
 	model.setup(build.char_id, String(Data.characters[build.char_id].weapon_id))
 	runner.setup(self, build.char_id)
 	hp = build.max_hp()
+	reset_burst()
 	build.stats_changed.connect(_on_stats_changed)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -200,6 +204,9 @@ func _physics_process(delta: float) -> void:
 	_timers(delta)
 	hit_guard = maxf(0.0, hit_guard - delta)
 	cs.tick(delta, is_on_floor())
+	if (net_burst if network_driven else (input_enabled and Input.is_action_just_pressed("burst"))):
+		try_burst()
+	net_burst = false
 	var can := cs.can_act() and hp > 0.0
 	if not can and runner.busy():
 		runner.interrupt()
@@ -752,6 +759,54 @@ func on_enemy_killed(e) -> void:
 
 
 # ------------------------------------------------------------------ 受傷
+## 金蟬脫殼：受擊或浮空時才能用；無敵並震開周圍所有人。
+## 每局開始有 burst_charges_start 次，氣血第一次掉到 burst_refill_hp_pct% 以下時再補 1 次。
+func reset_burst() -> void:
+	burst_charges = int(CombatState.cfg("burst_charges_start"))
+	burst_refilled = false
+
+
+func can_burst() -> bool:
+	return hp > 0.0 and burst_charges > 0 and cs.base in [CombatState.S.HIT, CombatState.S.AIR]
+
+
+func try_burst() -> bool:
+	if not can_burst():
+		return false
+	burst_charges -= 1
+	runner.interrupt()
+	cs.break_free(CombatState.cfg("burst_invincible_s"))
+	hit_guard = 0.0
+	_knock = Vector3.ZERO
+	if velocity.y > 0.0:
+		velocity.y = 0.0
+	model.current = ""
+	var r := CombatState.cfg("burst_radius_m")
+	for t in targets():
+		if not is_instance_valid(t) or t == self:
+			continue
+		var d: Vector2 = Vector2(t.global_position.x - global_position.x, t.global_position.z - global_position.z)
+		if d.length() <= r and t.has_method("burst_push"):
+			t.burst_push(global_position, CombatState.cfg("burst_push_m"), CombatState.cfg("burst_stun_s"))
+	if is_inside_tree():
+		FX.play(get_parent(), hit_center(), &"divine-shield", 1.4, 0.4)
+		FX.float_text(get_parent(), global_position + Vector3(0, 2, 0), "金蟬脫殼", Color(1, 0.85, 0.3))
+		Sfx.play("dash", Vector3.INF, 0.0, 0.7)
+		Feel.shake(float(Data.feel.shake_hurt) * 0.6)
+	return true
+
+
+## 擂台上被對手的金蟬脫殼震開：中斷招式、短暫硬直並往外推
+func burst_push(from: Vector3, dist: float, stun_s: float) -> void:
+	if hp <= 0.0 or damage_immune():
+		return
+	runner.interrupt()
+	cs.apply_hit({"hitstun_s": stun_s, "break_armor": 1})
+	var away := Vector3(global_position.x - from.x, 0.0, global_position.z - from.z)
+	if away.length() > 0.05:
+		_knock = away.normalized() * dist * float(Data.feel.knock_decay)
+
+
 func damage_immune() -> bool:
 	return invuln_t > 0.0 or not cs.hittable() or (demon_t > 0.0 and (build.f("demon_form") > 0.0 or build.f("blood_demon") > 0.0))
 
@@ -798,6 +853,10 @@ func take_damage(amount: float, attacker = null, is_dot := false, hit := {}) -> 
 		shield -= absorbed
 		dmg -= absorbed
 	hp -= dmg
+	if not burst_refilled and hp > 0.0 and hp <= build.max_hp() * CombatState.cfg("burst_refill_hp_pct") / 100.0:
+		burst_refilled = true
+		burst_charges += 1
+		build.message.emit("氣血低落，金蟬脫殼 +1")
 	if dmg > 0.0 and not is_dot:
 		runner.add_rage(CombatState.cfg("rage_per_hurt"))
 		# 狀態：硬直、浮空、倒地（受擊保護期間只受傷）
